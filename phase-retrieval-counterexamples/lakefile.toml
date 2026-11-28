@@ -1,0 +1,16 @@
+name = "periodic-counterexamples"
+version = "1.0.0"
+defaultTargets = ["Counterexamples", "SupportFlip", "Generic", "MainResults"]
+
+[[lean_lib]]
+name = "Counterexamples"
+
+
+[[lean_lib]]
+name = "SupportFlip"
+
+[[lean_lib]]
+name = "Generic"
+
+[[lean_lib]]
+name = "MainResults"

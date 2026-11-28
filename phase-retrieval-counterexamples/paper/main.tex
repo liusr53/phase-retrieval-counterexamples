@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\D}{\Delta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Z}{\ZZ/24\ZZ}
+\title{Real counterexamples to two conjectures on\\crystallographic phase retrieval}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+\begin{abstract}
+Bendory and Edidin conjectured that a generic real sparse signal on a cyclic grid can be recovered up to intrinsic symmetries when the number of distinct cyclic differences, counted modulo sign, exceeds the sparsity. On the 24-site grid we construct two nine-site obstructions. An orthogonal transformation gives ambiguity with a known support having eleven differences. Reversal of a convolution factor gives ambiguity between two inequivalent supports having ten differences each. In both cases the ambiguous signals contain a nonempty Zariski-open subset of the full nine-dimensional coordinate space. The constructions disprove the real versions of Conjectures 4.8 and 4.11, and hence 4.7, of arXiv:2002.10081v2. The polynomial identities, support geometry, and genericity argument are accompanied by Lean proofs.
+\end{abstract}
+
+\section{The recovery statements}
+For $S\subseteq\ZZ/N\ZZ$ let $L_S=\{x\in\RR^N:\supp x\subseteq S\}$.
+The data and the folded cyclic differences are
+\[
+ a_x(k)=\sum_{j\in\ZZ/N\ZZ}x_j x_{j+k},
+ \qquad \D(S)=\{\min(d,N-d):d=(i-j)\bmod N,\ i,j\in S\},
+\]
+where $0\le d<N$. Thus $0$ is counted once. The discrete Fourier transform of $a_x$ equals $|\widehat{x}|^2$. The intrinsic real ambiguities are cyclic translation, reversal of indices and a global sign. Two supports are equivalent if a map $j\mapsto u\pm j$ takes one onto the other.
+
+We use the numbering and genericity convention of \cite{BE}, Sections 4.1 and 4.3. Conjecture 4.11 asserts generic uniqueness within $L_S$ modulo the intrinsic symmetries preserving $S$, provided $|\D(S)|>|S|$. Conjecture 4.8 asserts that for inequivalent $K$-sets $S,S'$ with $|\D(S)|=|\D(S')|>K$, a generic $x\in L_S$ has $a_x\notin a(L_{S'})$. In both, generic means that the assertion holds throughout some nonempty Zariski-open subset of $L_S\cong\RR^K$.
+
+Two nonempty Zariski-open subsets of $\RR^K$ intersect. Indeed, each contains a nonempty principal open $\{p\ne0\}$. The product of two such polynomials is nonzero and cannot vanish everywhere on $\RR^K$. Thus an explicit nonempty principal open of ambiguous signals suffices to disprove a generic uniqueness assertion. The ambient space matters here: an exceptional family of lower dimension would not suffice.
+
+\newpage
+\section{Ambiguity with known support}
+\begin{theorem}\label{th:known}
+Put $H=\{0,8,16\}\subset\Z$ and $S_0=\{0,1,3\}+H$. Then $|S_0|=9$ and $|\D(S_0)|=11$. On a nonempty Zariski-open subset of $L_{S_0}$, every $x$ has a companion in $L_{S_0}$ with the same data and outside its intrinsic orbit.
+\end{theorem}
+\begin{proof}
+The differences of $\{0,1,3\}$ modulo 8 are $0,\pm1,\pm2,\pm3$. Lifting to $\Z$ and folding gives
+\[
+ \D(S_0)=\{0,1,2,3,5,6,7,8,9,10,11\}.
+\]
+Let $(Tx)_j=x_{j+1}$ and set $U=(-I+2T^8+2T^{16})/3$. On each coset of $H$, $U$ is $2J/3-I$, where $J$ is the three-by-three all-ones matrix. As $J^2=3J$, the block is symmetric and squares to $I$. Thus $U$ is orthogonal. It preserves $L_{S_0}$ and commutes with $T$. For every lag,
+\[
+ a_{Ux}(k)=\langle Ux,T^k Ux\rangle=\langle x,T^k x\rangle=a_x(k).
+\]
+Write $m(x)=-x_0+2x_8+2x_{16}$. Consider the polynomial
+\[
+ P(x)=\prod_{j=0}^{23}\bigl(m(x)-3x_j\bigr)\bigl(m(x)+3x_j\bigr).
+\]
+If $P(x)\ne0$, the value $(Ux)_0=m(x)/3$ is unequal to every signed coordinate of $x$. All intrinsic symmetries place a signed input coordinate at site zero. Therefore $Ux$ is outside the intrinsic orbit. To see that $P$ is nonzero on $L_{S_0}$, take the following witness.
+\[
+\begin{array}{c|ccc|c}
+ &0&8&16&\text{each other site in }S_0\\ \hline
+ x&1&2&4&1\\
+ Ux&11/3&8/3&2/3&1
+\end{array}
+\]
+Both vectors vanish off $S_0$. Since $m(x)=11$, none of the factors vanishes. At this witness both signals occupy every site of $S_0$, so imposing exact support on both still leaves a nonempty open set.
+\end{proof}
+
+Example 4.14 of \cite{BE} already exhibits a linear same-support ambiguity at equality $|\D(S)|=|S|=4$. The support in Theorem~\ref{th:known} satisfies the strict inequality in Conjecture 4.11. The failure also contradicts the broader recovery assertion in Conjecture 4.7, even with a competitor having the same sparsity and support.
+
+\newpage
+\section{Ambiguity between inequivalent supports}
+\begin{theorem}\label{th:unknown}
+Let $F=1+4\ZZ/24\ZZ$, $S=F\cup\{0,4,12\}$ and $S'=F\cup\{0,20,12\}$. These are inequivalent nine-element sets with ten folded differences each. On a nonempty Zariski-open subset of $L_S$, every $x$ has $a_x\in a(L_{S'})$. The open subset can be chosen with both supports exact.
+\end{theorem}
+\begin{proof}
+In each set the pairwise differences comprise the residue classes $0,1,3$ modulo 4. Indeed, $F-F$ fills class 0 and the differences between $F$ and site 0 fill the other two classes. Folding yields $\{0,1,3,4,5,7,8,9,11,12\}$. Any equivalence must preserve the full coset 1 and the three-site coset 0 modulo 4. A reflection $j\mapsto u-j$ would require both $u\equiv2$ and $u\equiv0\bmod4$. A translation must have $4\mid u$. On the three-site coset, dividing by 4 gives patterns $\{0,1,3\}$ and $\{0,3,5\}$ modulo 6. Their consecutive gap lists $(1,2,3)$ and $(3,2,1)$ are not cyclic rotations. This also shows that each support has trivial translation stabilizer.
+
+Represent a signal by $X(z)=\sum_j x_j z^j$ modulo $z^{24}-1$, and write $X^*(z)=X(z^{-1})$. The coefficients of $XX^*$ give its periodic autocorrelation. Set $t=z^4$ and $A=\RR[t]/(t^6-1)$. Every signal in $L_S$ has the unique representation
+\[
+ X=B+zW,\qquad B=a+bt+ct^3,\qquad W\in A.
+\]
+Suppose $B$ is a unit in $A$. With $V=B^{-1}W$ put
+\[
+ X=B(1+zV),\qquad Y=B^*(1+zV)=B^*+zB^*V .
+\]
+Then $Y\in L_{S'}$, since $B^*=a+bt^5+ct^3$, and commutativity gives $YY^*=XX^*$. Reversal of a factor is a classical phase retrieval ambiguity \cite{BP}. Here the full coset $F$ makes $W$ completely arbitrary, so the factorization works throughout the source space wherever $B$ is a unit.
+
+For an explicit sufficient unit condition write $D_s=(a+sc)^3+s b^3$ for $s=\pm1$, and $d=2D_+D_-$. On the summand with idempotent $(1+st^3)/2$ one has $t^3=s$. There $B=(a+sc)+bt$ and
+\[
+ B\big[(a+sc)^2-(a+sc)bt+b^2t^2\big]=D_s .
+\]
+The two idempotents sum to 1, giving an inverse on $d\ne0$. At $(a,b,c)=(4,1,2)$ the pair $(D_+,D_-)=(217,7)$, verifying nonemptiness independently of the six entries of $W$.
+
+The coefficients of $Y$ on $d\ne0$ are rational functions with denominator dividing $d$. Nonvanishing of all designated entries of $X,Y$ is therefore a Zariski-open condition there. The witness on the next page proves this open set is nonempty.
+\end{proof}
+
+\newpage
+\section{Exact witness and verification}
+Take $(a,b,c)=(4,1,2)$ and $V=\sum_{j=0}^5(j+1)t^j$. The entries of $X$ on $(0,4,12)$ and of $Y$ on $(0,20,12)$ are $(4,1,2)$ in the indicated orders. The other six occupied sites have the following amplitudes.
+\[
+\begin{array}{c|rrrrrr}
+ \text{site} &1&5&9&13&17&21\\ \hline
+ X &18&19&26&21&28&35\\
+ Y &14&21&28&23&30&31
+\end{array}
+\]
+All displayed amplitudes are positive and every unlisted entry vanishes. Direct summation yields the common values, in order from lag 0 through lag 12,
+\[
+\begin{gathered}
+ 3832,\ 133,\ 0,\ 210,\ 3584,\ 158,\ 0,\ 185,\ 3501,\ 195,\ 0,\ 148,\ 3656 .
+\end{gathered}
+\]
+The other eleven follow by $a(k)=a(24-k)$. Thus in a full-dimensional open set the incidence projection onto $L_S$ contains signals with rivals of exactly the same sparsity on an inequivalent support. This contradicts Conjecture 4.8.
+
+\paragraph{Scope.} The two obstructions use the standard coordinate basis on a composite cyclic grid. For Theorem~\ref{th:known} the entire support is periodic. For Theorem~\ref{th:unknown} both supports are aperiodic and each contains a full coset. Consequently a restriction to aperiodic supports alone would still permit the second obstruction. Results for sparse signals in a generic basis \cite{ES} have different hypotheses. These examples leave the prime-period case open as far as this argument is concerned.
+
+\paragraph{Formal verification.} The accompanying Lean 4 development works over an infinite field of characteristic zero, specializing to the real autocorrelation above. It checks the support counts and all dihedral maps, proves both autocorrelation identities for arbitrary coefficients at all 24 lags, and constructs the alternative row on $d\ne0$. Its two final theorems quantify over each inhabited polynomial principal open in the source space. A line restriction and a univariate finite-root lemma establish the required intersection property. The identification of real autocorrelation with Fourier intensity uses the usual discrete Fourier identity in the text. A separate Python script checks the displayed examples using exact arithmetic.
+
+\begin{thebibliography}{9}\small
+\bibitem{BE} T. Bendory and D. Edidin, Toward a mathematical theory of the crystallographic phase retrieval problem, \emph{SIAM J. Math. Data Sci.} \textbf{2} (2020), 809--839.
+\href{https://doi.org/10.1137/20M132136X}{doi:10.1137/20M132136X}.
+\href{https://arxiv.org/abs/2002.10081v2}{arXiv:2002.10081v2}.
+\bibitem{BP} R. Beinert and G. Plonka, Ambiguities in one-dimensional discrete phase retrieval from Fourier magnitudes, \emph{J. Fourier Anal. Appl.} \textbf{21} (2015), 1169--1198.
+\bibitem{ES} D. Edidin and A. Suresh, The generic crystallographic phase retrieval problem, \href{https://arxiv.org/abs/2307.06835}{arXiv:2307.06835}.
+\end{thebibliography}
+\end{document}
